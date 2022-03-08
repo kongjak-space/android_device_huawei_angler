@@ -240,9 +240,6 @@ DEVICE_PACKAGE_OVERLAYS := \
 PRODUCT_COPY_FILES += \
      $(LOCAL_PATH)/configs/privapp-permissions-angler.xml:system/etc/permissions/privapp-permissions-angler.xml
 
-PRODUCT_PROPERTY_OVERRIDES += \
-     ro.control_privapp_permissions=log
-
 # Ril
 PRODUCT_PACKAGES += \
     telephony-ext \
