@@ -252,7 +252,7 @@ PRODUCT_PACKAGES += \
     qti_telephony_hidl_wrapper.xml \
     qti-telephony-utils \
     qti_telephony_utils.xml \
-    libaudioclient_shim \
+    libaudioclient_shim_angler \
     librmnetctl
 
 
@@ -290,7 +290,7 @@ endif
 
 # Shims
 PRODUCT_PACKAGES += \
-    libcutils_shim
+    libcutils_shim_angler
 
 # Shipping API
 PRODUCT_SHIPPING_API_LEVEL := 23
