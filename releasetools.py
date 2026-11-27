@@ -66,7 +66,7 @@ class HuaweiBootImage(object):
 
     img_info_format = "<72sLL"
     img_info_size = struct.calcsize(img_info_format)
-    num = info["img_hdr_size"] / img_info_size
+    num = info["img_hdr_size"] // img_info_size
     size = num_imgs_fmt.size
     imgs = [
          struct.unpack(
@@ -80,8 +80,9 @@ class HuaweiBootImage(object):
 
     img_objs = {}
     for name, start, end in imgs:
-      if TruncToNull(name):
-        img = common.File(TruncToNull(name), data[start:start + end])
+      name = name.split(b"\0", 1)[0].decode("ascii")
+      if name:
+        img = common.File(name, data[start:start + end])
         img_objs[img.name] = img
 
     self.unpacked_images = img_objs
@@ -101,7 +102,7 @@ def FullOTA_InstallEnd(info):
   try:
     bootloader_img = info.input_zip.read("RADIO/bootloader.img")
   except KeyError:
-    print "no bootloader.img in target_files; skipping install"
+    print("no bootloader.img in target_files; skipping install")
   else:
     WriteBootloader(info, bootloader_img)
 
@@ -109,7 +110,7 @@ def FullOTA_InstallEnd(info):
   if radio_img:
     WriteRadio(info, radio_img)
   else:
-    print "no radio.img in target_files; skipping install"
+    print("no radio.img in target_files; skipping install")
 
 
 def IncrementalOTA_VerifyEnd(info):
@@ -141,21 +142,21 @@ def IncrementalOTA_InstallEnd(info):
       source_bootloader_img = None
 
     if source_bootloader_img == target_bootloader_img:
-      print "bootloader unchanged; skipping"
+      print("bootloader unchanged; skipping")
     elif source_bootloader_img == None:
-      print "no bootloader in source target_files; installing complete image"
+      print("no bootloader in source target_files; installing complete image")
       WriteBootloader(info, target_bootloader_img)
     else:
       tf = common.File("bootloader.img", target_bootloader_img)
       sf = common.File("bootloader.img", source_bootloader_img)
       WriteIncrementalBootloader(info, tf, sf)
   except KeyError:
-    print "no bootloader.img in target target_files; skipping install"
+    print("no bootloader.img in target target_files; skipping install")
 
   target_radio_image = FindRadio(info.target_zip)
   if not target_radio_image:
     # failed to read TARGET radio image: don't include any radio in update.
-    print "no radio.img in target target_files; skipping install"
+    print("no radio.img in target target_files; skipping install")
   else:
     tf = common.File("radio.img", target_radio_image)
 
@@ -163,13 +164,13 @@ def IncrementalOTA_InstallEnd(info):
     if not source_radio_image:
       # failed to read SOURCE radio image: include the whole target
       # radio image.
-      print "no radio image in source target_files; installing complete image"
+      print("no radio image in source target_files; installing complete image")
       WriteRadio(info, tf.data)
     else:
       sf = common.File("radio.img", source_radio_image)
 
       if tf.size == sf.size and tf.sha1 == sf.sha1:
-        print "radio image unchanged; skipping"
+        print("radio image unchanged; skipping")
       else:
         WriteIncrementalRadio(info, tf, sf)
 
@@ -182,7 +183,7 @@ def WriteIncrementalBootloader(info, target_imagefile, source_imagefile):
   try:
     sm = HuaweiBootImage(source_imagefile.data, "bootloader")
   except BadMagicError:
-    print "source bootloader is not a Huawei boot img; installing complete img."
+    print("source bootloader is not a Huawei boot img; installing complete img.")
     return WriteBootloader(info, target_imagefile.data)
 
   # blacklist any partitions that match the source image
@@ -193,8 +194,8 @@ def WriteIncrementalBootloader(info, target_imagefile, source_imagefile):
       if not si:
         continue
       if ti.size == si.size and ti.sha1 == si.sha1:
-        print "target bootloader partition img %s matches source; skipping" % (
-            ti.name)
+        print("target bootloader partition img %s matches source; skipping" % (
+            ti.name))
         blacklist.append(ti.name)
 
   # If there are any images to then write them
@@ -209,13 +210,13 @@ def WriteIncrementalRadio(info, target_imagefile, source_imagefile):
   try:
     target_radio_img = HuaweiBootImage(target_imagefile.data, "radio")
   except BadMagicError:
-    print "Magic number mismatch in target radio image"
+    print("Magic number mismatch in target radio image")
     raise ValueError("radio.img bad magic value")
 
   try:
     source_radio_img = HuaweiBootImage(source_imagefile.data, "radio")
   except BadMagicError:
-    print "Magic number mismatch in source radio image"
+    print("Magic number mismatch in source radio image")
     source_radio_img = None
 
   write_full_modem = True
@@ -298,7 +299,7 @@ def WritePartitionImage(info, image, group_name=None):
     info.script.Print("writing partition image %s" % image.name)
     _, device = common.GetTypeAndDevice("/" + image.name, info.info_dict)
   except KeyError:
-    print "skipping flash of %s; not in recovery.fstab" % image.name
+    print("skipping flash of %s; not in recovery.fstab" % image.name)
     return
 
   common.ZipWriteStr(info.output_zip, filename, image.data)
@@ -333,8 +334,3 @@ def WriteBootloader(info, bootloader, blacklist=None):
       'package_extract_file("bootloader-flag-clear.txt", "%s");' % misc_device)
 
 
-def TruncToNull(s):
-  if '\0' in s:
-    return s[:s.index('\0')]
-  else:
-    return s
