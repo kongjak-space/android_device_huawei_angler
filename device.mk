@@ -339,7 +339,7 @@ PRODUCT_PACKAGES += \
     wifilogd \
     wpa_supplicant \
     wpa_supplicant.conf \
-    WifiOverlay
+    AnglerWifiOverlay
 
 # WiFi cal NVRAM files
 PRODUCT_COPY_FILES += \
