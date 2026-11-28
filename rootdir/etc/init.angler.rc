@@ -237,12 +237,12 @@ on post-fs-data
     setprop ro.min_freq_4 384000
 
     # Create the directories used by CnE subsystem
-    mkdir /data/connectivity 0771 system system
+    mkdir /data/connectivity 0771 system system encryption=Require
     chown system system /data/connectivity
 
     #Create directory from IMS services
-    mkdir /data/shared 0755
-    chown system system /data/shared
+    mkdir /data/shared 0755 system system encryption=Require
+    restorecon_recursive /data/shared
 
     # Mark the copy complete flag to not completed
     write /data/misc/radio/copy_complete 0

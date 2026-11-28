@@ -1,0 +1,4 @@
+allow vendor_init { ims_shared_data_file cnd_data_file perfd_data_file }:dir create_dir_perms;
+
+allow vendor_init perfd_data_file:file unlink;
+set_prop(vendor_init, vendor_perfd_boot_prop)

@@ -185,6 +185,7 @@
 /data/vendor/time(/.*)?          u:object_r:vendor_timekeep_data_file:s0
 /data/misc/display(/.*)?         u:object_r:display_data_file:s0
 /data/connectivity(/.*)?         u:object_r:cnd_data_file:s0
+/data/shared(/.*)?               u:object_r:ims_shared_data_file:s0
 /data/system/nanohub_lock(/.*)?  u:object_r:nanohub_lock_file:s0
 
 #wifi sar
