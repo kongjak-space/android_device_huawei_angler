@@ -252,6 +252,9 @@ PRODUCT_PACKAGES += \
     libaudioclient_shim_angler \
     librmnetctl
 
+# Route stock netmgrd's bare ndc commands through the platform validator.
+PRODUCT_PACKAGES += angler_netmgrd_tools
+
 # Peripheral manager
 PRODUCT_PACKAGES += \
     libperipheral_client \

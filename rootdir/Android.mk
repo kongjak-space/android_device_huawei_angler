@@ -109,3 +109,13 @@ LOCAL_SRC_FILES := etc/ueventd.angler.rc
 LOCAL_MODULE_PATH := $(TARGET_ROOT_OUT)
 
 include $(BUILD_PREBUILT)
+
+# Private PATH alias for netmgrd; the real target supplies command validation.
+include $(CLEAR_VARS)
+LOCAL_MODULE := angler_netmgrd_tools
+LOCAL_MODULE_TAGS := optional
+LOCAL_REQUIRED_MODULES := netutils-wrapper-1.0
+LOCAL_POST_INSTALL_CMD := \
+    mkdir -p $(TARGET_OUT_VENDOR_EXECUTABLES)/netmgrd-tools && \
+    ln -sf /system/bin/ndc-wrapper-1.0 $(TARGET_OUT_VENDOR_EXECUTABLES)/netmgrd-tools/ndc
+include $(BUILD_PHONY_PACKAGE)

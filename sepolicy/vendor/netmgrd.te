@@ -19,7 +19,8 @@ allow netmgrd sysfs:file { getattr open read };
 #Required till netutils wrappers are available
 not_full_treble(`allow netmgrd system_file:file lock;')
 
-# use netutils
+# The service's private ndc symlink resolves to netutils_wrapper_exec, so the
+# validated command runs in netutils_wrapper rather than looking up netd here.
 domain_auto_trans(netmgrd, netutils_wrapper_exec, netutils_wrapper)
 allow netutils_wrapper netmgrd:fd use;
 allow netutils_wrapper netmgrd:fifo_file { read write getattr };
@@ -64,10 +65,3 @@ allow netmgrd toolbox_exec:file rx_file_perms;
 #Allow netmgrd to use wakelock
 wakelock_use(netmgrd)
 
-# The stock binary spawns ndc, which inherits this domain and looks up both
-# framework services. These grants remain neverallow blockers until command
-# execution migrates to netutils-wrapper-1.0 or the supported netd HIDL API.
-binder_use(netmgrd)
-binder_call(netmgrd, netd)
-allow netmgrd netd_service:service_manager find;
-allow netmgrd dnsresolver_service:service_manager find;
