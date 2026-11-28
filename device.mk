@@ -131,6 +131,10 @@ PRODUCT_PACKAGES += \
     mm-qcamera-app \
     Snap
 
+# CNE's installed copies use a private, complete consumed Parcel ABI adapter.
+PRODUCT_PACKAGES += \
+    liban_cne
+
 # Display
 PRODUCT_PACKAGES += \
     gralloc.msm8994 \

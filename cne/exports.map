@@ -1,0 +1,7 @@
+{
+    global:
+        _ZN7android6CneBuf*;
+        _ZNK7android6CneBuf*;
+    local:
+        *;
+};
