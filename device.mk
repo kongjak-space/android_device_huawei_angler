@@ -252,6 +252,11 @@ PRODUCT_PACKAGES += \
     libaudioclient_shim_angler \
     librmnetctl
 
+# Peripheral manager
+PRODUCT_PACKAGES += \
+    libperipheral_client \
+    pm-proxy
+
 
 PRODUCT_BOOT_JARS += \
     telephony-ext
