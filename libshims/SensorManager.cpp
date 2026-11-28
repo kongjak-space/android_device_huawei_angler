@@ -1,22 +1,19 @@
-// Forward the legacy 32-bit camera ABI, as in dragon commit
-// 7d7a555f30b5ce5c884f84cb2e0f2c787cb97006. The first argument is the
-// caller-owned sp<SensorEventQueue> return storage; String8/String16 are
-// passed indirectly because they have non-trivial copy/destruction.
+// Adapt pre-attributionTag clients to the current SensorManager API.
+#include <sensor/SensorManager.h>
+#include <utils/String16.h>
+
 namespace android {
 
-extern "C" void _ZN7android8String16C1EPKc(void** string, const char* value);
-extern "C" void _ZN7android8String16D1Ev(void** string);
+// An explicit this pointer has the same ABI as the legacy member function.
+// Keep the C++ return/argument types so the compiler handles the indirect
+// sp<> result (r0 on ARM, x8 on AArch64) and String8/String16 lifetimes.
+sp<SensorEventQueue> createEventQueueLegacy(
+        SensorManager* sensorManager, String8 packageName, int mode)
+        asm("_ZN7android13SensorManager16createEventQueueENS_7String8Ei");
 
-extern "C" void _ZN7android13SensorManager16createEventQueueENS_7String8EiNS_8String16E(
-        void** result, void* sensorManager, void** packageName, int mode, void** attributionTag);
-
-extern "C" void _ZN7android13SensorManager16createEventQueueENS_7String8Ei(
-        void** result, void* sensorManager, void** packageName, int mode) {
-    void* attributionTag;
-    _ZN7android8String16C1EPKc(&attributionTag, "");
-    _ZN7android13SensorManager16createEventQueueENS_7String8EiNS_8String16E(
-            result, sensorManager, packageName, mode, &attributionTag);
-    _ZN7android8String16D1Ev(&attributionTag);
+sp<SensorEventQueue> createEventQueueLegacy(
+        SensorManager* sensorManager, String8 packageName, int mode) {
+    return sensorManager->createEventQueue(packageName, mode, String16(""));
 }
 
 }  // namespace android

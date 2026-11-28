@@ -42,7 +42,7 @@ include $(CLEAR_VARS)
 LOCAL_SRC_FILES := SensorManager.cpp
 LOCAL_MODULE := libsensor_shim_angler
 LOCAL_MODULE_CLASS := SHARED_LIBRARIES
-LOCAL_MULTILIB := 32
+LOCAL_MULTILIB := both
 LOCAL_SHARED_LIBRARIES := libsensor libutils
 LOCAL_VENDOR_MODULE := true
 
