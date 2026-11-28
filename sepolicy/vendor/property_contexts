@@ -1,7 +1,5 @@
 radio.atfwd.         u:object_r:radio_atfwd_prop:s0
 sys.ims.             u:object_r:qcom_ims_prop:s0
-net.rmnet           u:object_r:vendor_netmgrd_prop:s0
-net.r_rmnet         u:object_r:vendor_netmgrd_prop:s0
 vendor.qcom.devup    u:object_r:vendor_device_prop:s0
 sys.listeners.registered u:object_r:vendor_tee_listener_prop:s0
 persist.vendor.timeadjust    u:object_r:vendor_timekeep_prop:s0

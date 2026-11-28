@@ -10,7 +10,7 @@ allowxperm netmgrd self:udp_socket ioctl priv_sock_ioctls;
 
 allow netmgrd self:capability { setuid setgid net_admin net_raw sys_module setpcap };
 
-set_prop(netmgrd, vendor_netmgrd_prop)
+# Framework-owned net.* keys must not be relabeled or writable by this daemon.
 
 # Access sysfs
 allow netmgrd sysfs:file { getattr open read };
