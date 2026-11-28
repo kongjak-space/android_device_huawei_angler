@@ -287,7 +287,8 @@ endif
 
 # Shims
 PRODUCT_PACKAGES += \
-    libcutils_shim_angler
+    libcutils_shim_angler \
+    libsensor_shim_angler
 
 # Shipping API
 PRODUCT_SHIPPING_API_LEVEL := 23

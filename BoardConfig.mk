@@ -160,6 +160,7 @@ BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(DEVICE_PATH)/sepolicy/private
 # Shims
 TARGET_LD_SHIM_LIBS := \
     /vendor/bin/ATFWD-daemon|libcutils_shim_angler.so \
+    /vendor/lib/liboemcamera.so|libsensor_shim_angler.so \
     /vendor/lib64/libcne.so|libcutils_shim_angler.so \
     /vendor/lib64/libril-qc-qmi-1.so|libaudioclient_shim_angler.so \
 
