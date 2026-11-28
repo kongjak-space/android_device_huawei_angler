@@ -1,0 +1,3 @@
+# The manifest selects the passthrough sensors HAL, loaded by system_server.
+# hubconnection publishes the folio lid state from that process.
+system_restricted_prop(contexthub_prop)

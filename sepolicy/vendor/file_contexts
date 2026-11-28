@@ -40,7 +40,6 @@
 /dev/socket/ims_qmid                            u:object_r:ims_socket:s0
 /dev/socket/ims_rtpd                            u:object_r:ims_socket:s0
 /dev/socket/msm_irqbalance                      u:object_r:irqbalance_socket:s0
-/dev/socket/pps                                 u:object_r:postprocd_socket:s0
 /dev/socket/thermal-send-client                 u:object_r:thermald_socket:s0
 /dev/socket/thermal-recv-client                 u:object_r:thermald_socket:s0
 /dev/socket/thermal-recv-passive-client         u:object_r:thermald_socket:s0
@@ -151,7 +150,6 @@
 /vendor/bin/loc_launcher                 u:object_r:location_exec:s0
 /vendor/bin/location-mq                  u:object_r:location_exec:s0
 /vendor/bin/lowi-server                  u:object_r:location_exec:s0
-/vendor/bin/mm-pp-daemon                 u:object_r:postprocd_exec:s0
 /vendor/bin/mm-qcamera-daemon            u:object_r:camera_exec:s0
 /vendor/bin/msm_irqbalance               u:object_r:irqbalance_exec:s0
 /vendor/bin/netmgrd                      u:object_r:netmgrd_exec:s0
@@ -196,9 +194,6 @@
 
 # Sysfs files used by nanoapp_cmd
 /sys/devices/virtual/nanohub/nanohub(/.*)? u:object_r:sysfs_nanoapp_cmd:s0
-
-# NFC hal
-/vendor/bin/hw/nfc_hal_pn54x    u:object_r:nfc_hal_pn54x_exec:s0
 
 # Sysfs files used by mtp
 /sys/module/g_android/parameters(/.*)? u:object_r:sysfs_g_android_param:s0

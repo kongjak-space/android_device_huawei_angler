@@ -10,7 +10,7 @@ allowxperm netmgrd self:udp_socket ioctl priv_sock_ioctls;
 
 allow netmgrd self:capability { setuid setgid net_admin net_raw sys_module setpcap };
 
-set_prop(netmgrd, net_radio_prop)
+set_prop(netmgrd, vendor_netmgrd_prop)
 
 # Access sysfs
 allow netmgrd sysfs:file { getattr open read };
@@ -64,11 +64,10 @@ allow netmgrd toolbox_exec:file rx_file_perms;
 #Allow netmgrd to use wakelock
 wakelock_use(netmgrd)
 
-#Allow netmgrd to use netd HAL via HIDL
-get_prop(netmgrd, hwservicemanager_prop)
+# The stock binary spawns ndc, which inherits this domain and looks up both
+# framework services. These grants remain neverallow blockers until command
+# execution migrates to netutils-wrapper-1.0 or the supported netd HIDL API.
 binder_use(netmgrd)
-hwbinder_use(netmgrd)
 binder_call(netmgrd, netd)
-allow netmgrd system_net_netd_hwservice:hwservice_manager find;
 allow netmgrd netd_service:service_manager find;
 allow netmgrd dnsresolver_service:service_manager find;

@@ -1,7 +1,9 @@
-type contexthub_prop, property_type;
-type ctl_ppd_prop, property_type;
-type qcom_ims_prop, property_type;
-type radio_atfwd_prop, property_type;
-type vendor_device_prop, property_type;
-type vendor_tee_listener_prop, property_type;
-type vendor_timekeep_prop, property_type;
+# Properties written by vendor daemons; retain legacy names for stock blobs.
+vendor_restricted_prop(qcom_ims_prop)
+vendor_restricted_prop(radio_atfwd_prop)
+vendor_internal_prop(vendor_device_prop)
+# vold reads the QSEE listener readiness signal.
+vendor_restricted_prop(vendor_tee_listener_prop)
+vendor_restricted_prop(vendor_timekeep_prop)
+# Per-interface DNS/gateway properties published by the stock netmgrd.
+vendor_restricted_prop(vendor_netmgrd_prop)

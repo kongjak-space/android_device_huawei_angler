@@ -1,0 +1,2 @@
+# hubconnection runs in system_server with the passthrough sensors HAL.
+set_prop(system_server, contexthub_prop)
