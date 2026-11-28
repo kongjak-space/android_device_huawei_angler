@@ -27,6 +27,7 @@ PRODUCT_TAGS += dalvik.gc.type-precise
 # Init
 PRODUCT_PACKAGES += \
     init.angler.rc \
+    init.angler.camera.rc \
     init.angler.usb.rc \
     fstab.angler \
     init.recovery.angler.rc \

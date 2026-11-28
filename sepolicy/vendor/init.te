@@ -53,3 +53,5 @@ allow init system_file:file mounton;
 allow init sysfs_tune:file { setattr write };
 # allow hbm chmod/chown
 allow init sysfs_graphics_comp:file { setattr };
+
+allow vendor_init video_device:chr_file getattr;
