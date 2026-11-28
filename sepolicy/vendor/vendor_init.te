@@ -1,5 +1,8 @@
 allow vendor_init { ims_shared_data_file cnd_data_file perfd_data_file }:dir create_dir_perms;
 allow vendor_init { radio_core_data_file fingerprintd_data_file camera_data_file display_data_file }:dir create_dir_perms;
+allow vendor_init radio_core_data_file:file { create open write setattr };
+allow vendor_init time_data_file:dir create_dir_perms;
+allow vendor_init time_data_file:file setattr;
 
 allow vendor_init perfd_data_file:file unlink;
 set_prop(vendor_init, vendor_perfd_boot_prop)

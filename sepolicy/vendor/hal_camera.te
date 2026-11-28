@@ -1,3 +1,5 @@
+vndbinder_use(hal_camera_default)
+
 # communicate with camera
 allow hal_camera camera:unix_dgram_socket sendto;
 allow hal_camera camera_data_file:sock_file write;

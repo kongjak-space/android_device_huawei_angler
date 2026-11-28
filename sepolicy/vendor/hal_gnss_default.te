@@ -1,3 +1,5 @@
+vndbinder_use(hal_gnss_default)
+
 # Register a private QMI client socket and connect to qmuxd.
 qmux_socket(hal_gnss_default)
 

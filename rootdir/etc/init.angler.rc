@@ -179,8 +179,6 @@ on post-fs
     # Allow writing to the kernel trace log.
     chmod 0222 /sys/kernel/debug/tracing/trace_marker 
 
-    # hack to start loading framework
-    setprop vold.decrypt trigger_restart_framework
 
 on property:init.svc.per_mgr=running
     start per_proxy
@@ -514,6 +512,6 @@ on property:init.svc.media=restarting
 on property:init.svc.servicemanager=restarting
     restart qcamerasvr
 
-on property:apexd.status=ready
+on early-boot
     mount none /system/etc/swcodec/ld.config.txt /apex/com.android.media.swcodec/etc/ld.config.txt bind
     symlink /system/lib64/libashmemd_client.so /system/apex/com.android.media.swcodec/lib64/libashmemd_client.so

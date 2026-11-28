@@ -1,1 +1,9 @@
 sensors.contexthub.  u:object_r:contexthub_prop:s0
+persist.adb.nonblocking_ffs u:object_r:ffs_config_prop:s0 exact bool
+ro.adb.nonblocking_ffs u:object_r:ffs_config_prop:s0 exact bool
+persist.hwc.mdpcomp.enable u:object_r:exported_default_prop:s0 exact bool
+persist.sys.debug.color_temp u:object_r:exported_system_prop:s0 exact bool
+init.svc.media u:object_r:init_service_status_prop:s0 exact string
+init.svc.per_mgr u:object_r:init_service_status_prop:s0 exact string
+init.svc.qcamerasvr u:object_r:init_service_status_prop:s0 exact string
+init.svc.servicemanager u:object_r:init_service_status_prop:s0 exact string
