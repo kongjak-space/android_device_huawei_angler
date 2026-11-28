@@ -165,7 +165,12 @@ PRODUCT_PACKAGES += \
     libgps.utils \
     libgnss \
     liblocation_api \
-    gps.msm8994
+    libloc_core \
+    libloc_eng \
+    gps.angler
+
+# Select only the private legacy HAL; public location libraries serve slim/IMS.
+PRODUCT_PROPERTY_OVERRIDES += ro.hardware.gps=angler
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sec_config:$(TARGET_COPY_OUT_VENDOR)/etc/sec_config \

@@ -4,3 +4,6 @@ qmux_socket(hal_gnss_default)
 allow hal_gnss_default qmuxd_socket:dir { search write };
 
 allow hal_gnss_default self:netlink_socket write;
+
+# Private QDI uses a UNIX descriptor solely for the kernel interface-name query.
+allowxperm hal_gnss_default self:unix_dgram_socket ioctl SIOCGIFNAME;
