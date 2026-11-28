@@ -15,13 +15,17 @@
  */
 
 #include <ctype.h>
+#include <dirent.h>
 #include <errno.h>
 #include <inttypes.h>
+#include <math.h>
+#include <pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define LOG_TAG "ThermalHAL"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <hardware/hardware.h>
 #include <hardware/thermal.h>
@@ -29,17 +33,29 @@
 #define MAX_LENGTH                    50
 
 #define CPU_USAGE_FILE                "/proc/stat"
-#define TEMPERATURE_FILE_FORMAT       "/sys/class/thermal/thermal_zone%d/temp"
+// Use the real path: class/thermal symlinks have generic sysfs labels on angler.
+#define THERMAL_DIRECTORY             "/sys/devices/virtual/thermal"
+#define TEMPERATURE_FILE_FORMAT       THERMAL_DIRECTORY "/thermal_zone%d/temp"
+#define TYPE_FILE_FORMAT              THERMAL_DIRECTORY "/thermal_zone%d/type"
 #define CPU_ONLINE_FILE_FORMAT        "/sys/devices/system/cpu/cpu%d/online"
 
-#define BATTERY_SENSOR_NUM            23
-#define GPU_SENSOR_NUM                13
-#define SKIN_SENSOR_NUM               18
-
-const int CPU_SENSORS[] = {8, 9, 10, 11, 14, 15, 16, 7};
-
-#define CPU_NUM                       (sizeof(CPU_SENSORS) / sizeof(int))
+// These are reporting slots, not kernel thermal-zone numbers.
+#define GPU_SENSOR_NUM                8
+#define BATTERY_SENSOR_NUM            9
+#define SKIN_SENSOR_NUM               10
+#define CPU_NUM                       8
 #define TEMPERATURE_NUM               11
+
+// Preserve the sensor selection from AOSP angler android-8.1.0_r1.
+// Thermal-zone enumeration order is not an ABI.
+static const char *const SENSOR_TYPES[TEMPERATURE_NUM] = {
+    "tsens_tz_sensor7", "tsens_tz_sensor8", "tsens_tz_sensor9", "tsens_tz_sensor10",
+    "tsens_tz_sensor11", "tsens_tz_sensor14", "tsens_tz_sensor15", "tsens_tz_sensor6",
+    "tsens_tz_sensor12", "battery", "msm_therm",
+};
+static int sensor_zones[TEMPERATURE_NUM];
+static pthread_once_t sensor_once = PTHREAD_ONCE_INIT;
+static int sensor_init_error;
 
 //qcom, therm-reset-temp
 #define CPU_SHUTDOWN_THRESHOLD        115
@@ -57,10 +73,51 @@ const int CPU_SENSORS[] = {8, 9, 10, 11, 14, 15, 16, 7};
 
 const char *CPU_LABEL[] = {"CPU0", "CPU1", "CPU2", "CPU3", "CPU4", "CPU5", "CPU6", "CPU7"};
 
+static void discover_sensors(void) {
+    for (size_t i = 0; i < TEMPERATURE_NUM; ++i) {
+        sensor_zones[i] = -1;
+    }
+
+    DIR *dir = opendir(THERMAL_DIRECTORY);
+    if (dir == NULL) {
+        sensor_init_error = -errno;
+        return;
+    }
+
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != NULL) {
+        int zone;
+        char suffix;
+        if (sscanf(entry->d_name, "thermal_zone%d%c", &zone, &suffix) != 1 || zone < 0) {
+            continue;
+        }
+
+        char path[128];
+        char type[MAX_LENGTH];
+        snprintf(path, sizeof(path), TYPE_FILE_FORMAT, zone);
+        FILE *file = fopen(path, "r");
+        if (file == NULL) {
+            continue;
+        }
+        int fields = fscanf(file, "%49s", type);
+        fclose(file);
+        if (fields != 1) {
+            continue;
+        }
+        for (size_t i = 0; i < TEMPERATURE_NUM; ++i) {
+            if (strcmp(type, SENSOR_TYPES[i]) == 0) {
+                sensor_zones[i] = zone;
+                break;
+            }
+        }
+    }
+    closedir(dir);
+}
+
 /**
  * Reads device temperature.
  *
- * @param sensor_num Number of sensor file with temperature.
+ * @param sensor_num Reporting slot identifying the sensor type.
  * @param type Device temperature type.
  * @param name Device temperature name.
  * @param mult Multiplier used to translate temperature to Celsius.
@@ -75,16 +132,23 @@ static ssize_t read_temperature(int sensor_num, int type, const char *name, floa
         float throttling_threshold, float shutdown_threshold, float vr_throttling_threshold,
         temperature_t *out) {
     FILE *file;
-    char file_name[MAX_LENGTH];
+    char file_name[128];
     float temp;
 
-    sprintf(file_name, TEMPERATURE_FILE_FORMAT, sensor_num);
+    if (sensor_init_error != 0) {
+        return sensor_init_error;
+    }
+    if (sensor_zones[sensor_num] < 0) {
+        ALOGE("%s: missing sensor %s", __func__, SENSOR_TYPES[sensor_num]);
+        return -ENODEV;
+    }
+    snprintf(file_name, sizeof(file_name), TEMPERATURE_FILE_FORMAT, sensor_zones[sensor_num]);
     file = fopen(file_name, "r");
     if (file == NULL) {
         ALOGE("%s: failed to open: %s", __func__, strerror(errno));
         return -errno;
     }
-    if (1 != fscanf(file, "%f", &temp)) {
+    if (1 != fscanf(file, "%f", &temp) || !isfinite(temp)) {
         fclose(file);
         ALOGE("%s: failed to read a float: %s", __func__, strerror(errno));
         return errno ? -errno : -EIO;
@@ -112,7 +176,7 @@ static ssize_t get_cpu_temperatures(temperature_t *list, size_t size) {
             break;
         }
         // tsens_tz_sensor[7,8,9,10,11,14,15,6]: temperature in Celsius.
-        ssize_t result = read_temperature(CPU_SENSORS[cpu], DEVICE_TEMPERATURE_CPU, CPU_LABEL[cpu],
+        ssize_t result = read_temperature(cpu, DEVICE_TEMPERATURE_CPU, CPU_LABEL[cpu],
                 1, CPU_THROTTLING_THRESHOLD, CPU_SHUTDOWN_THRESHOLD, UNKNOWN_TEMPERATURE,
                 &list[cpu]);
         if (result != 0) {
@@ -129,6 +193,8 @@ static ssize_t get_temperatures(thermal_module_t *module, temperature_t *list, s
     if (list == NULL) {
         return TEMPERATURE_NUM;
     }
+
+    pthread_once(&sensor_once, discover_sensors);
 
     result = get_cpu_temperatures(list, size);
     if (result < 0) {

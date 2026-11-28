@@ -1,0 +1,4 @@
+# Report stock sensors through /sys/devices/virtual/thermal, not class symlinks.
+# thermal-engine and the kernel retain exclusive mitigation control.
+allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
+allow hal_thermal_default sysfs_thermal:file { getattr open read };

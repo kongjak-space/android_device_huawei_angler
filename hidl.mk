@@ -98,9 +98,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.power-service-qti
 
-# Thermal
+# Thermal: stock angler reporting through the AOSP legacy adapter.
+# HAL 1.0 has no severity callbacks; thermal-engine retains mitigation control.
 PRODUCT_PACKAGES += \
-    android.hardware.thermal@2.0-service.mock
+    thermal.angler \
+    android.hardware.thermal@1.0-impl \
+    android.hardware.thermal@1.0-service
 
 # RenderScript HAL
 PRODUCT_PACKAGES += \
