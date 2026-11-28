@@ -11,9 +11,9 @@ angler_gps_path := hardware/qcom/gps/msm8994
 # Original stock files remain installed for slim, radio and IMS. Only gps.angler
 # reaches these private copies; no vendor extraction inputs are overwritten.
 define angler-install-gnss
-$(TARGET_OUT_VENDOR)/$(1)/$(3).so: vendor/huawei/angler/proprietary/vendor/$(1)/$(2).so $(angler_gnss_relocator)
+$(TARGET_OUT)/$(1)/$(3).so: vendor/huawei/angler/proprietary/vendor/$(1)/$(2).so $(angler_gnss_relocator)
 	$(hide) $(angler_gnss_relocator) $$< $$@
-ALL_DEFAULT_INSTALLED_MODULES += $(TARGET_OUT_VENDOR)/$(1)/$(3).so
+ALL_DEFAULT_INSTALLED_MODULES += $(TARGET_OUT)/$(1)/$(3).so
 endef
 
 $(foreach abi,lib lib64, \
