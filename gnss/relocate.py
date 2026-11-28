@@ -22,6 +22,7 @@ PINNED = {
     "f884e42fa80d0724ffc93f551f0860cf72671a7f392397825fe34fc3389ebab6": (2, "liblbs_core.so"),
     "f42ed0e8b7b43e93890d711757ee7a72d80711fbb8951e956852757975a34382": (2, "libizat_core.so"),
     "ff2862e1165872caf98058b4507a4bc484594c6d288706aed246799a9539f816": (2, "libgeofence.so"),
+    "bf80e871f8e5476a2e0cba10b9bcdd3f6ccf664008673963a8a72623a2fd27bb": (2, "flp.default.so"),
 }
 
 PRIVATE = {
@@ -33,6 +34,7 @@ PRIVATE = {
     "liblbs_core.so": "libagl_core.so",
     "libizat_core.so": "libagzt_core.so",
     "libgeofence.so": "libagofence.so",
+    "flp.default.so": "flp.anglerp.so",
 }
 
 EDGES = {
@@ -43,6 +45,7 @@ EDGES = {
     "liblbs_core.so": {"libloc_core.so", "libizat_core.so", "libloc_api_v02.so"},
     "libizat_core.so": {"libloc_core.so", "libloc_api_v02.so"},
     "libgeofence.so": {"libloc_core.so", "libizat_core.so", "liblbs_core.so"},
+    "flp.default.so": {"libloc_core.so", "libizat_core.so", "libgeofence.so", "liblbs_core.so"},
 }
 
 SOURCES = {

@@ -9,7 +9,7 @@ angler_gnss_relocator := $(HOST_OUT_EXECUTABLES)/angler_gnss_relocate
 angler_gps_path := hardware/qcom/gps/msm8994
 
 # Original stock files remain installed for slim, radio and IMS. Only gps.angler
-# reaches these private copies; no vendor extraction inputs are overwritten.
+# and flp.anglerp reach these copies; vendor extraction inputs stay unchanged.
 define angler-install-gnss
 $(TARGET_OUT)/$(1)/$(3).so: vendor/huawei/angler/proprietary/vendor/$(1)/$(2).so $(angler_gnss_relocator)
 	$(hide) $(angler_gnss_relocator) $$< $$@
@@ -24,6 +24,7 @@ $(foreach abi,lib lib64, \
 $(eval $(call angler-install-gnss,lib64,liblbs_core,libagl_core))
 $(eval $(call angler-install-gnss,lib64,libizat_core,libagzt_core))
 $(eval $(call angler-install-gnss,lib64,libgeofence,libagofence))
+$(eval $(call angler-install-gnss,lib64/hw,flp.default,flp.anglerp))
 
 # Reuse the complete selected msm8994 sources and flags, including the current
 # NMEA producer fixes. Generate only the two library-name changes in core.
