@@ -19,6 +19,14 @@ import /vendor/etc/init/hw/init.angler.diag.rc
 import /vendor/etc/init/hw/init.angler.sensorhub.rc
 
 on early-init
+    # cgroups.angler.json mounts a real controllerless v1 hierarchy during
+    # SetupCgroups, before even the platform early-init bootstrap services.
+    # The stock cgroup2 descriptor supplies only libprocessgroup's root path;
+    # this mount retains its truthful cgroup SELinux label, not cgroup_v2.
+    # Transfer root ownership before zygote/system_server create app groups.
+    chown system system /sys/fs/cgroup
+    chmod 0755 /sys/fs/cgroup
+
     mount debugfs debugfs /sys/kernel/debug
 
     # Allow to access debugfs for system:system

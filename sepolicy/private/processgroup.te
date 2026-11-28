@@ -1,0 +1,5 @@
+# The named v1 process hierarchy retains the kernel's cgroup genfs label.
+# Core policy already grants system_server traversal, I/O and group removal;
+# createProcessGroup also creates directories and transfers node ownership.
+allow system_server cgroup:dir { create setattr };
+allow system_server cgroup:file setattr;
