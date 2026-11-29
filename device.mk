@@ -189,7 +189,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/bin/init.qcom.devstart.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qcom.devstart.sh	\
     $(LOCAL_PATH)/rootdir/bin/init.qcom.devwait.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qcom.devwait.sh \
     $(LOCAL_PATH)/rootdir/bin/init.radio.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.radio.sh \
-    $(LOCAL_PATH)/rootdir/etc/init.angler.platform.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.angler.platform.rc \
     $(LOCAL_PATH)/rootdir/etc/fstab.angler:$(TARGET_COPY_OUT_ROOT)/fstab.angler \
     $(LOCAL_PATH)/rootdir/etc/fstab.angler:$(TARGET_COPY_OUT_RAMDISK)/fstab.angler \
     $(LOCAL_PATH)/rootdir/etc/init.angler.diag.rc.user:root/init.angler.diag.rc \
@@ -316,6 +315,7 @@ PRODUCT_SHIPPING_API_LEVEL := 23
 
 # System Properties
 -include $(LOCAL_PATH)/system_prop.mk
+PRODUCT_VENDOR_PROPERTY_BLACKLIST += persist.sys.usb.config
 
 # Thermal configuration
 PRODUCT_COPY_FILES += \

@@ -67,7 +67,8 @@ PRODUCT_PACKAGES += \
 
 # Health HAL
 PRODUCT_PACKAGES += \
-    android.hardware.health@2.0-service.angler
+    android.hardware.health@2.0-service.angler \
+    vendor.lineage.health-service.default
 
 # HIDL
 PRODUCT_PACKAGES += \

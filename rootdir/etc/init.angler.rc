@@ -50,6 +50,10 @@ on init
 
     write /proc/sys/vm/page-cluster 0
 
+    restorecon /sys/class/power_supply/battery/charging_enabled
+    chown system system /sys/class/power_supply/battery/charging_enabled
+    chmod 0660 /sys/class/power_supply/battery/charging_enabled
+
 on fs
     mount_all /vendor/etc/fstab.angler --early
 
