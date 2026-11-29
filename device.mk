@@ -353,7 +353,6 @@ endif
 PRODUCT_PACKAGES += \
     libwpa_client \
     hostapd \
-    wlutil \
     wificond \
     wifilogd \
     wpa_supplicant \

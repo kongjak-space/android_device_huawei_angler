@@ -71,4 +71,5 @@ $(call add-clean-step, rm -rf $(PRODUCT_OUT)/vendor/lib64/hw/android.hardware.co
 ifeq ($(TARGET_DEVICE),angler)
 $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/libnfc-nxp.conf $(PRODUCT_OUT)/vendor/lib/libpn548ad_fw.so)
 $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/init/init.angler.platform.rc)
+$(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/pp_calib_data_SAMSUNG_S6E3HA3X01_5P7_1440P_CMD_DUAL0.xml $(PRODUCT_OUT)/vendor/etc/pp_calib_data_SAMSUNG_S6E3HA3X01_5P7_1440P_CMD_DUAL0.xml $(PRODUCT_OUT)/vendor/xbin/wlutil)
 endif
