@@ -13,3 +13,7 @@ allow hal_camera perfd_data_file:sock_file write;
 # access /data/misc/camera
 allow hal_camera camera_data_file:dir create_dir_perms;
 allow hal_camera camera_data_file:file create_file_perms;
+
+get_prop(hal_camera_default, vendor_camera_prop)
+get_prop(hal_camera_default, camera_config_prop)
+set_prop(hal_camera_default, vendor_camera_runtime_prop)

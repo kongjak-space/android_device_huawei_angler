@@ -7,3 +7,8 @@ init.svc.media u:object_r:init_service_status_prop:s0 exact string
 init.svc.per_mgr u:object_r:init_service_status_prop:s0 exact string
 init.svc.qcamerasvr u:object_r:init_service_status_prop:s0 exact string
 init.svc.servicemanager u:object_r:init_service_status_prop:s0 exact string
+ro.camera.req.fmq.size u:object_r:camera_config_prop:s0 exact string
+ro.camera.res.fmq.size u:object_r:camera_config_prop:s0 exact string
+ro.text_gamma u:object_r:graphics_config_prop:s0 exact string
+ro.text_gamma.black_threshold u:object_r:graphics_config_prop:s0 exact string
+ro.text_gamma.white_threshold u:object_r:graphics_config_prop:s0 exact string
