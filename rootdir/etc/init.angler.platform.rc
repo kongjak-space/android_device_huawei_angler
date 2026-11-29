@@ -1,0 +1,6 @@
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs
+    # Recovery can create unlabeled files without changing Android's label digest.
+    restorecon_recursive --force /cache/recovery

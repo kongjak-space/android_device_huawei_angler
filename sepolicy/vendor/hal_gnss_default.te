@@ -9,3 +9,12 @@ allow hal_gnss_default self:netlink_socket write;
 
 # Private QDI uses a UNIX descriptor solely for the kernel interface-name query.
 allowxperm hal_gnss_default self:unix_dgram_socket ioctl SIOCGIFNAME;
+
+get_prop(hal_gnss_default, vendor_gnss_config_prop)
+get_prop(hal_gnss_default, vendor_rmnet_boot_prop)
+get_prop(hal_gnss_default, vendor_radio_data_prop)
+
+# Private libdsutils uses a UNIX descriptor to query the rmnet endpoint.
+# 0x89fd is RMNET_IOCTL_EXTENDED; ds_get_epid selects GET_EPID (subcommand 3).
+# Keep GNSS UDP sockets forbidden by the platform HAL neverallow.
+allowxperm hal_gnss_default self:unix_dgram_socket ioctl 0x89fd;

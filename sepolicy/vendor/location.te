@@ -22,3 +22,7 @@ allow location sysfs_msm_subsys:dir r_dir_perms;
 allow location sysfs_msm_subsys:lnk_file rw_file_perms;
 
 qmux_socket(location)
+
+get_prop(location, vendor_gnss_config_prop)
+get_prop(location, vendor_rmnet_boot_prop)
+get_prop(location, vendor_radio_data_prop)

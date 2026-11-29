@@ -1,0 +1,3 @@
+# CameraDeviceImpl and SurfaceUtils read the same allowlist as cameraserver.
+# Reading the package list does not permit applications to change privileges.
+get_prop(appdomain, vendor_camera_privapp_prop)

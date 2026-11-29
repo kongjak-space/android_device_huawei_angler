@@ -30,3 +30,7 @@ allowxperm rild self:socket ioctl msm_sock_ipc_ioctls;
 allow rild radio_core_data_file:dir rw_dir_perms;
 allow rild radio_core_data_file:file create_file_perms;
 allow rild vendor_file:file ioctl;
+
+get_prop(rild, vendor_rmnet_boot_prop)
+get_prop(rild, vendor_radio_data_prop)
+get_prop(rild, vendor_qcril_config_prop)

@@ -1,0 +1,2 @@
+# CameraDeviceClient reads this allowlist when opening a camera2 client.
+get_prop(cameraserver, vendor_camera_privapp_prop)

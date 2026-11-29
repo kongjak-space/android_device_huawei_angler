@@ -1,0 +1,2 @@
+# Exact legacy VIDC configuration keys used by the Qualcomm codec components.
+get_prop(mediacodec, vendor_vidc_config_prop)

@@ -71,3 +71,61 @@ persist.camera.yuv.dump u:object_r:vendor_camera_prop:s0 exact string
 persist.partial.skip u:object_r:vendor_camera_prop:s0 exact string
 persist.tnr.process.plates u:object_r:vendor_camera_prop:s0 exact string
 hw.cabl.yuv u:object_r:vendor_hwc_cabl_prop:s0 exact string
+
+# init.angler.rc data-path defaults, consumed by stock Qualcomm data libraries.
+persist.rmnet.mux u:object_r:vendor_rmnet_boot_prop:s0 exact string
+persist.rmnet.data.enable u:object_r:vendor_rmnet_boot_prop:s0 exact bool
+persist.data.wda.enable u:object_r:vendor_rmnet_boot_prop:s0 exact bool
+persist.data.df.agg.dl_pkt u:object_r:vendor_rmnet_boot_prop:s0 exact uint
+persist.data.df.agg.dl_size u:object_r:vendor_rmnet_boot_prop:s0 exact uint
+
+# Exact configuration keys embedded in netmgrd, libdsi_netctrl, libdsutils and RIL.
+persist.data_netmgrd_mtu u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data_netmgrd_nint u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.iwlan.rekey u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.tcpackprio.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.dropssdp u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.ibfc.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.llf.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.df.ul_mode u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.df.dl_mode u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.df.mux_count u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.df.iwlan_mux u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.df.agg.dl_pad u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.iwlan.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.iwlan.ims.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.iwlan.ts.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.netmgrd.qos.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.dpm.enable u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.target u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.suggested_retry_time u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.tcp_rst_drop u:object_r:vendor_radio_data_prop:s0 exact string
+persist.data.dont_use_epc u:object_r:vendor_radio_data_prop:s0 exact string
+persist.qcril_gstk.disable u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.qcril_uim_vcc_feature u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.qcril.attach.profile u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.qcril.datacall_timeout u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.qcril.disable_retry u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.qcril.max_retry_timeout u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.env.spec u:object_r:vendor_qcril_config_prop:s0 exact string
+persist.fci u:object_r:vendor_qcril_config_prop:s0 exact string
+ro.config.report_band_info u:object_r:vendor_qcril_config_prop:s0 exact string
+
+# msm8994 loc.cpp and loc_target.cpp, not the generic gps./sys. namespaces.
+gps.disable u:object_r:vendor_gnss_config_prop:s0 exact string
+sys.qca1530 u:object_r:vendor_gnss_config_prop:s0 exact string
+
+# VIDC keys named by libc in the encoder/decoder runtime denials.
+vidc.debug.level u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.debug.bframes u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.debug.entropy u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.debug.perf.mode u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.debug.hybrid.hierp u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.debug.turbo u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.enc.log.in u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.enc.log.out u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.enc.log.extradata u:object_r:vendor_vidc_config_prop:s0 exact string
+vidc.enc.narrow.searchrange u:object_r:vendor_vidc_config_prop:s0 exact string
+persist.sys.cnd.wqe u:object_r:vendor_cnd_config_prop:s0 exact string
+persist.sys.cnd.iwlan u:object_r:vendor_cnd_config_prop:s0 exact string
+persist.vendor.camera.privapp.list u:object_r:vendor_camera_privapp_prop:s0 exact string

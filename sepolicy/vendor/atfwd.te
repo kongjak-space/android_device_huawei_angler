@@ -11,6 +11,8 @@ allow atfwd sysfs_msm_subsys:dir r_dir_perms;
 allow atfwd sysfs_msm_subsys:lnk_file r_file_perms;
 
 set_prop(atfwd, radio_atfwd_prop)
+# libbinder getService uses sys.boot_completed to select its polling interval.
+get_prop(atfwd, boot_status_prop)
 
 allow atfwd atfwd_service:service_manager find;
 qmux_socket(atfwd)

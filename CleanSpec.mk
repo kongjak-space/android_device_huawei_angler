@@ -67,3 +67,8 @@ $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/lib64/hw/android.hardware.bro
 # Remove /vendor/lib[64]/hw/android.hardware.contexthub@1.0-impl.so
 $(call add-clean-step, rm -rf $(PRODUCT_OUT)/vendor/lib/hw/android.hardware.contexthub@1.0-impl.so)
 $(call add-clean-step, rm -rf $(PRODUCT_OUT)/vendor/lib64/hw/android.hardware.contexthub@1.0-impl.so)
+
+ifeq ($(TARGET_DEVICE),angler)
+# NFC HAL configuration and its ELF64 image now live in the vendor partition's ABI-correct paths.
+$(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/libnfc-nxp.conf $(PRODUCT_OUT)/vendor/lib/libpn548ad_fw.so)
+endif

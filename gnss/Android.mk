@@ -20,7 +20,14 @@ $(foreach abi,lib lib64, \
     $(eval $(call angler-install-gnss,$(abi),libloc_api_v02,libagn_api_v02)) \
     $(eval $(call angler-install-gnss,$(abi),libloc_ds_api,libagn_ds_api)) \
     $(eval $(call angler-install-gnss,$(abi),libdsi_netctrl,libags_netctrl)) \
-    $(eval $(call angler-install-gnss,$(abi),libqdi,libagq)))
+    $(eval $(call angler-install-gnss,$(abi),libqdi,libagq)) \
+    $(eval $(call angler-install-gnss,$(abi),libdsutils,libagutils)) \
+    $(eval $(call angler-install-gnss,$(abi),libqmi_client_qmux,libagm_client_qmux)) \
+    $(eval $(call angler-install-gnss,$(abi),libqmi,libagm)) \
+    $(eval $(call angler-install-gnss,$(abi),libqmi_cci,libagm_cci)) \
+    $(eval $(call angler-install-gnss,$(abi),libqmi_client_helper,libagm_client_helper)) \
+    $(eval $(call angler-install-gnss,$(abi),libnetmgr,libagnmgr)) \
+    $(eval $(call angler-install-gnss,$(abi),libconfigdb,libagnfigdb)))
 $(eval $(call angler-install-gnss,lib64,liblbs_core,libagl_core))
 $(eval $(call angler-install-gnss,lib64,libizat_core,libagzt_core))
 $(eval $(call angler-install-gnss,lib64,libgeofence,libagofence))

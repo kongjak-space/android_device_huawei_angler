@@ -21,3 +21,6 @@ allow mediaserver perfd_data_file:dir search;
 allow mediaserver perfd_data_file:sock_file write;
 allow mediaserver perfd:unix_dgram_socket sendto;
 allow mediaserver perfd:unix_stream_socket connectto;
+
+# Media utilities resolve the requesting UID through IPackageManagerNative.
+allow mediaserver package_native_service:service_manager find;
