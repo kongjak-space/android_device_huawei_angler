@@ -50,6 +50,7 @@ type nfc_vendor_data_file, file_type, data_file_type;
 type sysfs_g_android_param, fs_type, sysfs_type;
 # battery
 type sysfs_battery, fs_type, sysfs_type;
+type sysfs_angler_charging_control, fs_type, sysfs_type;
 # type for fs tune
 type sysfs_tune, fs_type, sysfs_type;# wifi mtu
 # graphics

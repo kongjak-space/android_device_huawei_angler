@@ -3,6 +3,7 @@ allow charger sysfs_thermal:file rw_file_perms;
 
 allow charger sysfs_battery:dir r_dir_perms;
 allow charger sysfs_battery:file rw_file_perms;
+allow charger sysfs_angler_charging_control:file rw_file_perms;
 allow charger sysfs_battery:lnk_file rw_file_perms;
 
 # fixing missing charger
