@@ -5,3 +5,6 @@ sys.listeners.registered u:object_r:vendor_tee_listener_prop:s0
 persist.vendor.timeadjust    u:object_r:vendor_timekeep_prop:s0
 ro.min_freq_0    u:object_r:vendor_perfd_boot_prop:s0 exact uint
 ro.min_freq_4    u:object_r:vendor_perfd_boot_prop:s0 exact uint
+persist.sys.ssr.restart_level u:object_r:vendor_ssr_prop:s0 exact string
+persist.sys.ssr.enable_ramdumps u:object_r:vendor_ssr_prop:s0 exact string
+persist.audio.product.identify u:object_r:vendor_audio_cal_prop:s0 exact string

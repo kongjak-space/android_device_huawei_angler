@@ -1,4 +1,5 @@
 vndbinder_use(hal_camera_default)
+allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
 
 # communicate with camera
 allow hal_camera camera:unix_dgram_socket sendto;

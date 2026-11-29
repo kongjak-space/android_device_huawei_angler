@@ -1,3 +1,7 @@
+hal_client_domain(hal_audio_default, hal_power)
+binder_use(hal_audio_default)
+get_prop(hal_audio_default, vendor_audio_cal_prop)
+
 userdebug_or_eng(`
   allow hal_audio diag_device:chr_file rw_file_perms;
 ')
