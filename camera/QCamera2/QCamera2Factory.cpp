@@ -30,6 +30,7 @@
 #define LOG_TAG "QCamera2Factory"
 //#define LOG_NDEBUG 0
 
+#include <signal.h>
 #include <stdlib.h>
 #include <utils/Log.h>
 #include <utils/Errors.h>
@@ -58,6 +59,9 @@ QCamera2Factory *gQCamera2Factory = NULL;
  *==========================================================================*/
 QCamera2Factory::QCamera2Factory()
 {
+    // A closed dump pipe must not terminate the provider hosting this HAL.
+    signal(SIGPIPE, SIG_IGN);
+
     mHalDescriptors = NULL;
     mCallbacks = NULL;
     mNumOfCameras = get_num_of_cameras();
