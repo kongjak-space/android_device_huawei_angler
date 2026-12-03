@@ -1,0 +1,8 @@
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+python_binary_host {
+    name: "angler_camera_fix_stats",
+    main: "fix_stats.py",
+    srcs: ["fix_stats.py"],
+}
