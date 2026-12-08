@@ -33,8 +33,7 @@ $(eval $(call angler-install-gnss,lib64,libizat_core,libagzt_core))
 $(eval $(call angler-install-gnss,lib64,libgeofence,libagofence))
 $(eval $(call angler-install-gnss,lib64/hw,flp.default,flp.anglerp))
 
-# Reuse the complete selected msm8994 sources and flags, including the current
-# NMEA producer fixes. Generate only the two library-name changes in core.
+# Reuse the selected msm8994 sources; only the private loader names differ.
 LOCAL_PATH := $(angler_gps_path)/core
 include $(CLEAR_VARS)
 LOCAL_MODULE := libagn_core
@@ -65,6 +64,7 @@ include $(BUILD_SHARED_LIBRARY)
 LOCAL_PATH := $(angler_gps_path)/loc_api/libloc_api_50001
 include $(CLEAR_VARS)
 LOCAL_MODULE := libagn_eng
+LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_OWNER := qcom
 LOCAL_MODULE_TAGS := optional
 LOCAL_LICENSE_KINDS := SPDX-license-identifier-BSD
@@ -74,11 +74,11 @@ LOCAL_MULTILIB := both
 LOCAL_SHARED_LIBRARIES := libutils libcutils libdl liblog libagn_core libgps.utils libprocessgroup
 LOCAL_SRC_FILES := \
     loc_eng.cpp \
+    loc_eng_nmea.cpp \
     loc_eng_agps.cpp \
     loc_eng_xtra.cpp \
     loc_eng_ni.cpp \
     loc_eng_log.cpp \
-    loc_eng_nmea.cpp \
     LocEngAdapter.cpp \
     loc_eng_dmn_conn.cpp \
     loc_eng_dmn_conn_handler.cpp \
@@ -86,7 +86,7 @@ LOCAL_SRC_FILES := \
     loc_eng_dmn_conn_glue_msg.c \
     loc_eng_dmn_conn_glue_pipe.c
 LOCAL_CFLAGS := -fno-short-enums -D_ANDROID_ -Wno-unused-parameter -Wno-error
-LOCAL_C_INCLUDES := $(TARGET_OUT_HEADERS)/gps.utils $(angler_gps_path)/core
+LOCAL_C_INCLUDES := $(LOCAL_PATH) $(TARGET_OUT_HEADERS)/gps.utils $(angler_gps_path)/core
 LOCAL_PRELINK_MODULE := false
 include $(BUILD_SHARED_LIBRARY)
 

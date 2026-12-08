@@ -73,4 +73,5 @@ $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/libnfc-nxp.conf $(PRODUCT
 $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/init/init.angler.platform.rc)
 $(call add-clean-step, rm -f $(PRODUCT_OUT)/system/etc/pp_calib_data_SAMSUNG_S6E3HA3X01_5P7_1440P_CMD_DUAL0.xml $(PRODUCT_OUT)/vendor/etc/pp_calib_data_SAMSUNG_S6E3HA3X01_5P7_1440P_CMD_DUAL0.xml $(PRODUCT_OUT)/vendor/xbin/wlutil)
 $(call add-clean-step, rm -f $(PRODUCT_OUT)/vendor/etc/recovery-resource.dat)
+$(call add-clean-step, rm -f $(PRODUCT_OUT)/system/bin/netd.angler $(PRODUCT_OUT)/system/etc/init/netd.angler.rc $(PRODUCT_OUT)/vendor/bin/hw/android.hardware.nfc@1.1-service.angler $(PRODUCT_OUT)/vendor/etc/init/android.hardware.nfc@1.1-service.angler.rc $(PRODUCT_OUT)/vendor/lib/nfc_nci_nxp_angler.so $(PRODUCT_OUT)/vendor/lib64/nfc_nci_nxp_angler.so)
 endif

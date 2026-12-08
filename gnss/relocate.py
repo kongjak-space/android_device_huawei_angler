@@ -98,7 +98,7 @@ def relocate(original):
     digest = hashlib.sha256(original).hexdigest()
     if digest in SOURCES:
         name, before, after, count = SOURCES[digest]
-        require(original.count(before) == count, "Unexpected core loader literals")
+        require(original.count(before) == count, "Unexpected source transformation inputs")
         return name, original.replace(before, after)
 
     require(digest in PINNED, "Not an audited original Angler GNSS input")
