@@ -1,9 +1,0 @@
-{
-  "Cgroups": [
-    {
-      "Controller": "none,name=pg",
-      "Path": "/sys/fs/cgroup",
-      "Mode": "0755"
-    }
-  ]
-}

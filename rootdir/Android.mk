@@ -49,23 +49,11 @@ LOCAL_SRC_FILES := etc/init.angler.nanohub.rc
 LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR_ETC)/init/hw
 include $(BUILD_PREBUILT)
 
-# Controller is also the v1 mount option string in libprocessgroup. Keep
-# none,name=pg within its 15-byte controller-name limit; no controllers attach.
-include $(CLEAR_VARS)
-LOCAL_MODULE := cgroups.angler.json
-LOCAL_MODULE_STEM := cgroups.json
-LOCAL_MODULE_TAGS := optional
-LOCAL_MODULE_CLASS := ETC
-LOCAL_SRC_FILES := etc/cgroups.angler.json
-LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR_ETC)
-include $(BUILD_PREBUILT)
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := init.angler.rc
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_CLASS := ETC
 LOCAL_SRC_FILES := etc/init.angler.rc
-LOCAL_REQUIRED_MODULES := cgroups.angler.json
 LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR_ETC)/init/hw
 include $(BUILD_PREBUILT)
 
